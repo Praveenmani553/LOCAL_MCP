@@ -1,0 +1,55 @@
+# File Manager MCP
+
+A local MCP server that lets an AI assistant manage files on your computer using plain English. Works with Cursor and Claude Desktop.
+
+## Files
+
+```
+file-manager-mcp/
+├── server.py
+├── requirements.txt
+└── README.md
+```
+
+## Installation
+
+Make sure Python 3.10+ is installed, then run:
+
+```cmd
+pip install -r requirements.txt
+```
+
+## Setup
+
+Open `server.py` and change the path on line 23 to the folder you want the AI to access:
+
+```python
+ALLOWED_BASE = Path(r"C:\Users\your-username\Documents")
+```
+
+Not sure what your path is? Open that folder in File Explorer and click the address bar — it will show the full path.
+
+Then start the server:
+
+```cmd
+python server.py
+```
+
+Leave this terminal open while you use Cursor or Claude Desktop.
+
+## Connect to Cursor
+
+Open `mcp.json` in Cursor (Ctrl+Shift+J) and add:
+
+```json
+{
+  "mcpServers": {
+    "file-manager": {
+      "command": "python",
+      "args": ["C:\\path\\to\\file-manager-mcp\\server.py"]
+    }
+  }
+}
+```
+
+Restart Cursor and you're good to go.
